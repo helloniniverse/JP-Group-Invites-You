@@ -2140,7 +2140,6 @@ button {
 #introScreen .intro-branding > *,
 #introScreen .intro-branding-copy > *,
 #introScreen .intro-hero-group > *,
-#introScreen .intro-countdown-details > *,
 #introScreen .intro-date-venue > * {
   opacity: 0;
   transform: translateY(8px);
@@ -2157,7 +2156,6 @@ button {
 #introScreen.animate .intro-branding > *,
 #introScreen.animate .intro-branding-copy > *,
 #introScreen.animate .intro-hero-group > *,
-#introScreen.animate .intro-countdown-details > *,
 #introScreen.animate .intro-date-venue > * {
   opacity: 1;
   transform: translateY(0);
@@ -2178,8 +2176,6 @@ button {
 #introScreen.animate .intro-hero-group { transition-delay: .44s; }
 #introScreen.animate .intro-hero-group > :nth-child(1) { transition-delay: .44s; }
 #introScreen.animate .intro-hero-group > :nth-child(2) { transition-delay: .56s; }
-#introScreen.animate .intro-countdown-details { transition-delay: .68s; }
-#introScreen.animate .intro-countdown-details > :nth-child(1) { transition-delay: .68s; }
 #introScreen.animate .intro-date-venue { transition-delay: .8s; }
 #introScreen.animate .intro-date-venue > :nth-child(1) { transition-delay: .8s; }
 #introScreen.animate .intro-date-venue > :nth-child(2) { transition-delay: .92s; }
@@ -2268,46 +2264,6 @@ button {
   margin: 0;
   color: #493022;
   font: italic 500 clamp(12px, 3.2vw, 20px)/1.05 'Cormorant Garamond', serif;
-}
-
-#introScreen .intro-countdown-details {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--invitation-space-18);
-  width: 100%;
-}
-
-#introScreen .intro-countdown {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 90%;
-  align-items: center;
-  justify-items: center;
-}
-
-#introScreen .intro-countdown-unit {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  color: #493022;
-}
-
-#introScreen .intro-countdown-number {
-  display: block;
-  min-height: 1.5em;
-  font: 500 clamp(18px, 4.3vw, 26px)/1.4 'Cormorant Garamond', serif;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-#introScreen .intro-countdown-unit > small {
-  display: block;
-  color: #80551c;
-  font: 500 clamp(6px, 1.35vw, 8px)/1.2 'Montserrat', sans-serif;
-  letter-spacing: .14em;
-  text-transform: uppercase;
 }
 
 #introScreen .intro-event-date {
@@ -2511,8 +2467,6 @@ button {
   #introScreen .intro-subtitle { font-size: 5px; letter-spacing: .06em; }
   #introScreen .intro-event-title { font-size: 14px; line-height: .88; }
   #introScreen .intro-motto { font-size: 10px; line-height: 1; }
-  #introScreen .intro-countdown-number { font-size: 17px; }
-  #introScreen .intro-countdown-unit > small,
   #introScreen .intro-event-date { font-size: 6px; letter-spacing: .08em; }
   #introScreen .intro-venue { font-size: 10px; }
   #introScreen .intro-style-group { gap: 1px; }
@@ -2545,7 +2499,6 @@ button {
   #introScreen .intro-branding > *,
   #introScreen .intro-branding-copy > *,
   #introScreen .intro-hero-group > *,
-  #introScreen .intro-countdown-details > *,
   #introScreen .intro-date-venue > * {
     transition: none;
     opacity: 1;
@@ -2617,6 +2570,767 @@ button {
 @media(max-height:520px) { .intro-center { height:94dvh; width:min(55vw,400px); } .intro-name {font-size:28px;} .intro-copy{gap:3px;} }
 @media(prefers-reduced-motion:reduce) { .intro-copy > *, .intro-frame { transition-duration:.01ms !important; transition-delay:0ms !important; } }
 
+/* Compact invitation layout and alternating event-details panel. */
+#introScreen .intro-copy {
+  inset: 12.5% 7%;
+  justify-content: center;
+  gap: clamp(6px, 1.8cqw, 11px);
+  --invitation-space-24: 0;
+  --invitation-space-20: 0;
+  --invitation-space-18: 0;
+  --invitation-space-12: 0;
+  --invitation-space-10: 0;
+  --invitation-space-8: 0;
+}
+
+#introScreen .intro-frame,
+#introScreen.animate .intro-frame,
+#introScreen .intro-event-title,
+#introScreen.animate .intro-event-title {
+  animation: none;
+}
+
+#introScreen .intro-scene.is-entering {
+  visibility: visible;
+  transition-delay: 0s;
+  --invitation-space-24: 0;
+  --invitation-space-20: 0;
+  --invitation-space-18: 0;
+  --invitation-space-12: 0;
+  --invitation-space-10: 0;
+  --invitation-space-8: 0;
+}
+
+#introScreen .intro-branding {
+  gap: clamp(3px, 1cqw, 6px);
+}
+
+#introScreen .intro-branding-copy {
+  gap: clamp(4px, 1.2cqw, 7px);
+}
+
+#introScreen .intro-brand {
+  width: auto;
+  font-size: clamp(15px, 4.3cqw, 25px);
+  letter-spacing: .24em;
+}
+
+#introScreen .intro-subtitle {
+  width: auto;
+  font-size: clamp(7px, 1.8cqw, 10px);
+  letter-spacing: .2em;
+}
+
+#introScreen .intro-event-title {
+  font-size: clamp(19px, 5.7cqw, 34px);
+  line-height: .96;
+}
+
+#introScreen .intro-event-title span {
+  white-space: normal;
+}
+
+#introScreen .intro-hero-group {
+  gap: clamp(5px, 1.5cqw, 9px);
+}
+
+#introScreen .intro-motto {
+  width: 100%;
+  font-size: clamp(12px, 3.5cqw, 20px);
+  line-height: 1.08;
+}
+
+#introScreen .intro-date-venue {
+  gap: clamp(4px, 1.1cqw, 7px);
+}
+
+#introScreen .intro-event-date {
+  font-size: clamp(8px, 2.25cqw, 13px);
+  letter-spacing: .13em;
+}
+
+#introScreen .intro-venue {
+  font-size: clamp(12px, 3.3cqw, 18px);
+  line-height: 1.1;
+}
+
+#introScreen .intro-scene-container {
+  position: relative;
+  width: 100%;
+  height: clamp(94px, 27cqw, 132px);
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: clamp(18px, 5cqw, 28px);
+  background:
+    linear-gradient(rgba(255, 252, 246, .88), rgba(255, 252, 246, .88)) padding-box,
+    linear-gradient(120deg, #f8d78e, #c78528 48%, #f6d891) border-box;
+  box-shadow: 0 2px 8px rgba(114, 75, 28, .06);
+}
+
+#introScreen .intro-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .6s ease, transform .6s ease, visibility 0s linear .6s;
+}
+
+#introScreen .intro-scene.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+#introScreen .intro-style-details {
+  width: 100%;
+  height: 100%;
+  grid-template-columns: 1fr 1px 1fr;
+  padding: clamp(8px, 2cqw, 12px);
+}
+
+#introScreen .intro-scene-highlights {
+  flex-direction: column;
+}
+
+#introScreen .intro-style-group {
+  justify-content: center;
+  gap: clamp(4px, 1.2cqw, 7px);
+}
+
+#introScreen .intro-style-divider {
+  width: 1px;
+  height: 76%;
+  background: linear-gradient(180deg, transparent, #c78528 18%, #c78528 82%, transparent);
+}
+
+#introScreen .invitation-section-title {
+  font-size: clamp(8px, 2.2cqw, 13px);
+  letter-spacing: .2em;
+}
+
+#introScreen .intro-swatches {
+  gap: clamp(7px, 2.4cqw, 14px);
+  padding: 2px 0;
+}
+
+#introScreen .intro-swatch {
+  width: clamp(20px, 6.4cqw, 38px);
+  border-radius: 50%;
+}
+
+#introScreen .intro-swatch-blue { background: #1745A6; }
+#introScreen .intro-swatch-champagne { background: #D6B380; }
+#introScreen .intro-swatch-silver { background: #B5B9BD; }
+
+#introScreen .intro-style-caption {
+  font-size: clamp(7px, 2cqw, 11px);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+#introScreen .intro-dress-code {
+  max-width: 100%;
+  font-size: clamp(13px, 3.7cqw, 21px);
+  line-height: 1.12;
+}
+
+#introScreen .intro-highlights-title {
+  margin-bottom: clamp(8px, 2.3cqw, 13px);
+}
+
+#introScreen .intro-highlights {
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 0;
+  gap: 2px;
+}
+
+#introScreen .intro-highlight {
+  gap: clamp(4px, 1.5cqw, 8px);
+  font-size: clamp(8px, 2.2cqw, 12px);
+}
+
+#introScreen .intro-highlight svg {
+  width: clamp(19px, 5.5cqw, 31px);
+  height: clamp(19px, 5.5cqw, 31px);
+  fill: none;
+  stroke: #bd8432;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+#introScreen .intro-rsvp {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(5px, 1.5cqw, 8px);
+}
+
+#introScreen .intro-rsvp-buttons {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(5px, 1.5cqw, 9px);
+}
+
+#introScreen .rsvp-choice {
+  display: inline-flex;
+  min-width: 0;
+  min-height: clamp(34px, 9.2cqw, 48px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1.5cqw, 8px);
+  padding: 4px clamp(5px, 2cqw, 12px);
+  border: 1px solid #C58B36;
+  border-radius: 999px;
+  cursor: pointer;
+  font: 500 clamp(11px, 3.25cqw, 18px)/1 'Cormorant Garamond', serif;
+  white-space: nowrap;
+  transition: transform .22s ease, background-color .22s ease, color .22s ease;
+}
+
+@media (hover: hover) {
+  #introScreen .rsvp-choice:hover:not(:disabled) {
+    color: #fff;
+    background: #103CA5;
+    transform: translateY(-1px);
+  }
+}
+
+#introScreen .rsvp-choice:active:not(:disabled) {
+  color: #fff;
+  background: #103CA5;
+  transform: scale(.98);
+}
+
+#introScreen .rsvp-choice:focus-visible {
+  outline: 2px solid #103CA5;
+  outline-offset: 3px;
+}
+
+#introScreen .rsvp-choice:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+#introScreen .rsvp-attend,
+#introScreen .rsvp-decline {
+  color: #493025;
+  background: #fff;
+  border: 1px solid #C58B36;
+}
+
+#introScreen .intro-rsvp-status {
+  display: grid;
+  min-height: 1.2em;
+  place-items: center;
+  color: #493025;
+  font: 400 clamp(10px, 2.1cqw, 13px)/1.35 'Cormorant Garamond', serif;
+  text-align: center;
+}
+
+#introScreen .intro-rsvp-status[data-state="error"] {
+  color: #9c2c20;
+}
+
+#introScreen .intro-rsvp-status[data-state="success"] {
+  color: #493025;
+}
+
+#introScreen .intro-rsvp-status[data-state="loading"]::before {
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  margin-right: .55em;
+  border: 1.5px solid rgba(73, 48, 34, .25);
+  border-top-color: #103CA5;
+  border-radius: 50%;
+  content: "";
+  vertical-align: -.08em;
+  animation: rsvpSpinner .7s linear infinite;
+}
+
+#introScreen .rsvp-choice svg {
+  width: clamp(13px, 3.7cqw, 19px);
+  height: clamp(13px, 3.7cqw, 19px);
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+#introScreen .invitation-star {
+  width: clamp(15px, 3.4cqw, 22px);
+  height: clamp(15px, 3.4cqw, 22px);
+}
+
+.guest-name-dialog {
+  width: min(90vw, 340px);
+  margin: auto;
+  padding: 24px;
+  border: 1px solid #d5ab61;
+  border-radius: 16px;
+  color: #493022;
+  background: #fffdf9;
+  box-shadow: 0 12px 40px rgba(49, 33, 17, .2);
+}
+
+.guest-name-dialog::backdrop {
+  background: rgba(37, 25, 16, .3);
+}
+
+.guest-name-dialog h2 {
+  margin-bottom: 16px;
+  font: 500 24px/1.1 'Cormorant Garamond', serif;
+}
+
+.guest-name-dialog label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.guest-name-dialog input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #c9b797;
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+}
+
+.guest-name-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.guest-name-actions button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #c78528;
+  border-radius: 999px;
+  color: #493022;
+  background: #fff;
+  cursor: pointer;
+  font: 500 14px 'Cormorant Garamond', serif;
+}
+
+.guest-name-actions button[type="submit"] {
+  color: #fff;
+  background: #103CA5;
+}
+
+@media (max-width: 340px) {
+  #introScreen .intro-copy {
+    inset-inline: 5%;
+  }
+
+  #introScreen .rsvp-choice {
+    font-size: clamp(10px, 3.5cqw, 12px);
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  #introScreen .intro-copy {
+    inset-block: 10%;
+    gap: 2px;
+  }
+
+  #introScreen .intro-branding {
+    gap: 2px;
+  }
+
+  #introScreen .intro-branding-copy {
+    gap: 2px;
+  }
+
+  #introScreen .intro-brand {
+    font-size: 10px;
+  }
+
+  #introScreen .intro-subtitle {
+    font-size: 5px;
+    letter-spacing: .06em;
+  }
+
+  #introScreen .intro-event-title {
+    font-size: 12px;
+    line-height: .9;
+  }
+
+  #introScreen .intro-motto {
+    font-size: 8px;
+    line-height: 1;
+  }
+
+  #introScreen .intro-event-date {
+    font-size: 6px;
+    letter-spacing: .02em;
+  }
+
+  #introScreen .intro-venue {
+    font-size: 9px;
+  }
+
+  #introScreen .intro-scene-container {
+    height: 60px;
+  }
+
+  #introScreen .intro-style-details {
+    padding: 4px;
+  }
+
+  #introScreen .intro-style-group {
+    gap: 1px;
+  }
+
+  #introScreen .invitation-section-title {
+    font-size: 6px;
+  }
+
+  #introScreen .intro-swatch {
+    width: 12px;
+  }
+
+  #introScreen .intro-style-caption {
+    font-size: 6px;
+  }
+
+  #introScreen .intro-dress-code {
+    font-size: 10px;
+  }
+
+  #introScreen .intro-highlights-title {
+    margin-bottom: 4px;
+  }
+
+  #introScreen .intro-highlight {
+    gap: 2px;
+    font-size: 6px;
+  }
+
+  #introScreen .intro-highlight svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  #introScreen .intro-rsvp {
+    gap: 2px;
+  }
+
+  #introScreen .rsvp-choice {
+    min-height: 28px;
+    font-size: 9px;
+  }
+
+  #introScreen .rsvp-choice svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  #introScreen .invitation-star {
+    width: 10px;
+    height: 10px;
+  }
+
+  #introScreen .intro-rsvp-status {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #introScreen .intro-scene,
+  #introScreen .rsvp-choice {
+    transition: none;
+  }
+
+  #introScreen .intro-rsvp-status[data-state="loading"]::before {
+    animation: none;
+  }
+
+  #introScreen .rsvp-choice:hover:not(:disabled),
+  #introScreen .rsvp-choice:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Proportional invitation composition aligned to the 2:3 reference canvas. */
+#introScreen .intro-center {
+  width: min(96vw, 66.667svh, 1024px);
+  aspect-ratio: 2 / 3;
+  height: auto;
+  container-type: inline-size;
+}
+
+#introScreen .intro-frame,
+#introScreen.active .intro-frame,
+#introScreen.animate .intro-frame {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+#introScreen .intro-copy {
+  inset: 0;
+  display: block;
+  padding: 0;
+}
+
+#introScreen .intro-copy > * {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+}
+
+#introScreen .intro-branding {
+  top: 17.5%;
+  gap: 1cqw;
+}
+
+#introScreen .invitation-star {
+  width: 4.4cqw;
+  height: 4.4cqw;
+  max-width: 45px;
+  max-height: 45px;
+}
+
+#introScreen .intro-branding-copy {
+  gap: .8cqw;
+}
+
+#introScreen .intro-brand {
+  font-size: clamp(20px, 4.5cqw, 47px);
+  letter-spacing: .24em;
+}
+
+#introScreen .intro-subtitle {
+  font-size: clamp(9px, 1.8cqw, 19px);
+  letter-spacing: .2em;
+}
+
+#introScreen .intro-hero-group {
+  top: 30.5%;
+  gap: 2.2cqw;
+}
+
+#introScreen .intro-event-title {
+  width: 84%;
+  font-size: clamp(23px, 5.97cqw, 61px);
+  line-height: 1.12;
+}
+
+#introScreen .intro-motto {
+  width: 86%;
+  font-size: clamp(15px, 3.2cqw, 33px);
+  line-height: 1.1;
+}
+
+#introScreen .intro-date-venue {
+  top: 46%;
+  width: 100%;
+  gap: 1cqw;
+}
+
+#introScreen .intro-event-date {
+  max-width: 88%;
+  font-size: clamp(10px, 2.2cqw, 23px);
+  letter-spacing: .13em;
+}
+
+#introScreen .intro-venue {
+  max-width: 86%;
+  font-size: clamp(14px, 2.7cqw, 28px);
+}
+
+#introScreen .intro-scene-container {
+  top: 54.5%;
+  left: 50% !important;
+  width: 62%;
+  height: clamp(74px, 18cqw, 184px);
+  margin-left: -31%;
+  border-radius: clamp(16px, 3.4cqw, 35px);
+}
+
+#introScreen .intro-swatch-blue { background: #103CA5; }
+#introScreen .intro-swatch-champagne { background: #E3BD83; }
+#introScreen .intro-swatch-silver { background: #B8BCC0; }
+#introScreen .rsvp-attend,
+#introScreen .rsvp-decline {
+  color: #493025;
+  background: #fff;
+  border: 1px solid #C58B36;
+}
+
+#introScreen .intro-scene {
+  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+  transform: translateY(6px);
+}
+
+#introScreen .intro-scene.is-visible {
+  transform: translateY(0);
+}
+
+#introScreen .intro-scene.is-entering {
+  transition-delay: 0s;
+}
+
+#introScreen .intro-style-details {
+  padding: clamp(8px, 2cqw, 20px);
+}
+
+#introScreen .invitation-section-title {
+  font-size: clamp(9px, 2.2cqw, 22px);
+}
+
+#introScreen .intro-swatch {
+  width: clamp(20px, 5cqw, 46px);
+}
+
+#introScreen .intro-style-caption {
+  font-size: clamp(8px, 1.65cqw, 17px);
+}
+
+#introScreen .intro-dress-code {
+  font-size: clamp(13px, 2.7cqw, 28px);
+}
+
+#introScreen .intro-scene-highlights {
+  width: 100%;
+  padding: 8%;
+  box-sizing: border-box;
+}
+
+#introScreen .intro-highlights {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+}
+
+#introScreen .intro-highlight {
+  gap: clamp(3px, 1cqw, 8px);
+  font-size: clamp(7px, 1.6cqw, 16px);
+}
+
+#introScreen .intro-highlight svg {
+  width: clamp(17px, 4cqw, 41px);
+  height: clamp(17px, 4cqw, 41px);
+}
+
+#introScreen .intro-highlights-title {
+  margin-bottom: clamp(5px, 1.5cqw, 16px);
+}
+
+#introScreen .intro-rsvp {
+  top: 69%;
+  width: 53%;
+  gap: clamp(8px, 1.3cqw, 14px);
+  left: 50% !important;
+  margin-left: -26.5%;
+}
+
+#introScreen .intro-rsvp-buttons {
+  gap: clamp(4px, 1cqw, 8px);
+}
+
+#introScreen .rsvp-choice {
+  min-height: clamp(34px, 6.2cqw, 64px);
+  padding-inline: clamp(4px, 1.2cqw, 10px);
+  gap: clamp(3px, .8cqw, 6px);
+  font-size: clamp(10px, 2.65cqw, 27px);
+}
+
+#introScreen .rsvp-choice svg {
+  width: clamp(11px, 2.8cqw, 29px);
+  height: clamp(11px, 2.8cqw, 29px);
+}
+
+#introScreen .intro-rsvp-status {
+  display: grid;
+  width: 92%;
+  height: 2.7em;
+  min-height: 2.7em;
+  font-size: clamp(10px, 2.1cqw, 13px);
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+#introScreen .invitation-star-bottom {
+  left: 50%;
+  top: 79.4%;
+  bottom: auto;
+  width: 4.4cqw;
+  margin-left: -2.2cqw;
+}
+
+#introScreen.revisited .intro-copy .intro-scene {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+}
+
+#introScreen.revisited .intro-copy .intro-scene.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+@media (max-width: 430px) {
+  #introScreen .intro-scene-container {
+    top: 53.5%;
+  }
+
+  #introScreen .invitation-star-bottom {
+    top: 82%;
+  }
+}
+
+@media (max-width: 400px) {
+  #introScreen .intro-highlights {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #introScreen .invitation-star-bottom {
+    top: 84%;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 1200px) {
+  #introScreen .invitation-star-bottom {
+    top: 77.8%;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  #introScreen .intro-center {
+    width: min(96vw, 66.667svh, 1024px);
+  }
+
+  #introScreen .intro-rsvp-status {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #introScreen .intro-scene,
+  #introScreen.revisited .intro-copy .intro-scene {
+    transform: none;
+    transition: none;
+  }
+}
+
 </style>
 </head>
 
@@ -2685,58 +3399,68 @@ button {
       </div>
       <div class="intro-hero-group">
         <h1 class="intro-event-title">
-          <span>ANNUAL CHRISTMAS</span>
-          <span>DINNER 2026</span>
+          <span>ANNUAL DINNER &amp;</span>
+          <span>CHRISTMAS PARTY 2026</span>
         </h1>
         <p class="intro-motto">Celebrating Milestones, Inspiring Tomorrow.</p>
       </div>
-      <div class="intro-countdown-details">
-        <div class="intro-countdown" role="timer" aria-label="Countdown to December 5, 2026 at 8 PM Philippine Time">
-          <div class="intro-countdown-unit"><div class="intro-countdown-number" id="invitation-days">00</div><small>DAYS</small></div>
-          <div class="intro-countdown-unit"><div class="intro-countdown-number" id="invitation-hours">00</div><small>HOURS</small></div>
-          <div class="intro-countdown-unit"><div class="intro-countdown-number" id="invitation-minutes">00</div><small>MINUTES</small></div>
-          <div class="intro-countdown-unit"><div class="intro-countdown-number" id="invitation-seconds">00</div><small>SECONDS</small></div>
+      <div class="intro-date-venue">
+        <p class="intro-event-date">DECEMBER 5, 2026 · 6 PM TO 10 PM</p>
+        <p class="intro-venue">4th Floor, Century Mall, Makati City</p>
+      </div>
+      <div class="intro-scene-container" aria-label="Event theme and highlights">
+        <div class="intro-scene intro-scene-theme is-visible" id="themeScene" aria-hidden="false">
+          <div class="intro-style-details">
+            <div class="intro-style-group">
+              <h2 class="invitation-section-title">THEME</h2>
+              <div class="intro-swatches" aria-label="Theme colors">
+                <span class="intro-swatch intro-swatch-blue" title="Royal Blue" aria-label="Royal Blue"></span>
+                <span class="intro-swatch intro-swatch-champagne" title="Champagne" aria-label="Champagne"></span>
+                <span class="intro-swatch intro-swatch-silver" title="Silver" aria-label="Silver"></span>
+              </div>
+              <p class="intro-style-caption">Blue · Champagne · Silver</p>
+            </div>
+            <span class="intro-style-divider" aria-hidden="true"></span>
+            <div class="intro-style-group">
+              <h2 class="invitation-section-title">DRESS CODE</h2>
+              <p class="intro-dress-code">Formal or Semi-Formal</p>
+            </div>
+          </div>
         </div>
-        <div class="intro-date-venue">
-          <p class="intro-event-date">DECEMBER 5, 2026 · 8 PM</p>
-          <p class="intro-venue">4th Floor, Century Mall, Makati City</p>
+        <div class="intro-scene intro-scene-highlights" id="highlightsScene" aria-hidden="true" inert>
+          <h2 class="invitation-section-title intro-highlights-title">HIGHLIGHTS</h2>
+          <div class="intro-highlights">
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M5 4h14v7a7 7 0 0 1-14 0V4ZM5 7H2v3a4 4 0 0 0 4 4m13-7h3v3a4 4 0 0 1-4 4"/></svg>
+              <span>Milestones</span>
+            </div>
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+              <span>Showcase</span>
+            </div>
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8M3 8h18v13H3zM2 5h20v3H2zM12 5H7.5a2.5 2.5 0 1 1 2.5-2c0 1.5 2 4 2 4Zm0 0h4.5a2.5 2.5 0 1 0-2.5-2c0 1.5-2 4-2 4Z"/></svg>
+              <span>Raffles &amp; Gifts</span>
+            </div>
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.7-1.6 3-3.5 3S2 20.7 2 19s1.6-3 3.5-3S9 16.3 9 18Zm12-2c0 1.7-1.6 3-3.5 3S14 18.7 14 17s1.6-3 3.5-3S21 14.3 21 16Z"/></svg>
+              <span>Entertainment</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="intro-style-details">
-        <div class="intro-style-group">
-          <h2 class="invitation-section-title">THEME</h2>
-          <div class="intro-swatches" aria-label="Blue, champagne, and silver">
-            <span class="intro-swatch intro-swatch-blue" title="Blue"></span>
-            <span class="intro-swatch intro-swatch-champagne" title="Champagne"></span>
-            <span class="intro-swatch intro-swatch-silver" title="Silver"></span>
-          </div>
-          <p class="intro-style-caption">Blue · Champagne · Silver</p>
+      <div class="intro-rsvp">
+        <div class="intro-rsvp-buttons">
+          <button class="rsvp-choice rsvp-attend" id="attendButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            <span>Will Attend</span>
+          </button>
+          <button class="rsvp-choice rsvp-decline" id="declineButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            <span>Will Not Attend</span>
+          </button>
         </div>
-        <div class="intro-style-group">
-          <h2 class="invitation-section-title">DRESS CODE</h2>
-          <p class="intro-dress-code">Formal or Semi-Formal</p>
-        </div>
-      </div>
-      <div class="intro-highlights-section">
-        <h2 class="invitation-section-title intro-highlights-title">HIGHLIGHTS</h2>
-        <div class="intro-highlights">
-          <div class="intro-highlight">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M5 4h14v7a7 7 0 0 1-14 0V4ZM5 7H2v3a4 4 0 0 0 4 4m13-7h3v3a4 4 0 0 1-4 4"/></svg>
-            <span>Milestones</span>
-          </div>
-          <div class="intro-highlight">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
-            <span>Showcase</span>
-          </div>
-          <div class="intro-highlight">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8M3 8h18v13H3zM2 5h20v3H2zM12 5H7.5a2.5 2.5 0 1 1 2.5-2c0 1.5 2 4 2 4Zm0 0h4.5a2.5 2.5 0 1 0-2.5-2c0 1.5-2 4-2 4Z"/></svg>
-            <span>Raffles &amp; Gifts</span>
-          </div>
-          <div class="intro-highlight">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM7 16v5m10-5v5M3 8h18M8 4c0 2-1 3-3 4m11-4c0 2 1 3 3 4M8 16c0-2-1-3-3-4m11 4c0-2 1-3 3-4"/></svg>
-            <span>Entertainment</span>
-          </div>
-        </div>
+        <p class="intro-rsvp-status" id="rsvpStatus" role="status" aria-live="polite">KINDLY CONFIRM YOUR ATTENDANCE.</p>
       </div>
       <span class="invitation-star invitation-star-bottom" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0 14.2 9.8 24 12l-9.8 2.2L12 24 9.8 14.2 0 12l9.8-2.2z"/></svg>
@@ -2746,63 +3470,19 @@ button {
   <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play background music">PLAY MUSIC</button>
 </section>
 
+<dialog class="guest-name-dialog" id="guestNameDialog" aria-labelledby="guestNameTitle">
+  <form id="guestNameForm" method="dialog">
+    <h2 id="guestNameTitle">Your name, please</h2>
+    <label for="guestNameInput">Full name</label>
+    <input id="guestNameInput" name="guestName" type="text" autocomplete="name" required>
+    <div class="guest-name-actions">
+      <button type="button" id="cancelGuestName">Cancel</button>
+      <button type="submit">Continue</button>
+    </div>
+  </form>
+</dialog>
+
 <section class="screen" id="detailsScreen" aria-label="Celebration details">
-  <main class="details-scroll countdown-section">
-    <section id="chasing-the-moment" class="details-card canva-section" aria-labelledby="countdown-title">
-      <div class="content">
-        <p class="eyebrow canva-text">JP GROUP PRESENTS</p>
-        <h1 id="countdown-title" class="canva-text">THE GOLDEN CIRCLE</h1>
-        <div class="title-rule canva-divider" aria-hidden="true"></div>
-        <div id="orbital-clock" class="clock" aria-label="Countdown to December 5, 2026 at 8:00 PM Philippine Time">
-          <svg class="orbit-svg" viewBox="0 0 500 500" role="img" aria-label="Circular timeline to the celebration">
-            <defs>
-              <linearGradient id="arc-gradient" x1="60" y1="60" x2="440" y2="440" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#a7793c"/><stop offset=".3" stop-color="#f9e4af"/><stop offset=".68" stop-color="#c99a58"/><stop offset="1" stop-color="#f6db9b"/>
-              </linearGradient>
-              <radialGradient id="star-gradient"><stop stop-color="#fff8d9"/><stop offset=".5" stop-color="#f7d88a"/><stop offset="1" stop-color="#ba843b"/></radialGradient>
-              <filter id="arc-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4"/></filter>
-              <filter id="star-glow" x="-300%" y="-300%" width="700%" height="700%">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-              <filter id="molecule-glow" x="-300%" y="-300%" width="700%" height="700%">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-            <circle class="orbit-track" cx="250" cy="250" r="222"/>
-            <circle id="progress-arc" class="orbit-progress" cx="250" cy="250" r="222"/>
-            <g id="star-marker" class="marker star-marker" tabindex="0" role="button" aria-label="Event arrival: December 5 at 8:00 PM" aria-describedby="star-label">
-              <circle class="focus-ring" cx="250" cy="28" r="18"/>
-              <circle cx="250" cy="28" r="18" fill="transparent"/>
-              <path class="star-shape" d="M250 16 L252.5 25.5 L262 28 L252.5 30.5 L250 40 L247.5 30.5 L238 28 L247.5 25.5 Z"/>
-              <circle cx="250" cy="28" r="2.5" fill="#fff9dd"/>
-            </g>
-            <g id="molecule-marker" class="marker molecule-marker" tabindex="0" role="button" aria-label="Our journey today" aria-describedby="molecule-label">
-              <circle class="focus-ring" r="16"/>
-              <circle r="17" fill="transparent"/>
-              <g>
-                <circle class="molecule-halo" r="10"/>
-                <circle class="molecule-core" r="4.3"/>
-                <circle class="molecule-satellite" cx="7" cy="-5" r="1.7"/>
-                <circle class="molecule-satellite" cx="-6" cy="5" r="1.2"/>
-              </g>
-            </g>
-          </svg>
-          <span id="star-label" class="marker-label canva-tag" role="tooltip">DEC 05 · 8:00 PM</span>
-          <span id="molecule-label" class="marker-label canva-tag" role="tooltip">OUR JOURNEY TODAY</span>
-          <div class="clock-center">
-            <div id="countdown-values" class="countdown-grid" role="timer" aria-label="Time remaining">
-              <div class="time-unit"><span id="days" class="time-number">00</span><span class="time-label">DAYS</span></div>
-              <div class="time-unit"><span id="hours" class="time-number">00</span><span class="time-label">HOURS</span></div>
-              <div class="time-unit"><span id="minutes" class="time-number">00</span><span class="time-label">MINUTES</span></div>
-              <div class="time-unit"><span id="seconds" class="time-number">00</span><span class="time-label">SECONDS</span></div>
-            </div>
-            <p id="arrival-text" class="arrival-text canva-text">THE MOMENT<br>IS HERE.</p>
-          </div>
-        </div>
-        <span id="countdown-announcement" class="sr-only" aria-live="polite"></span>
-      </div>
-    </section>
-  </main>
   <section id="personalized-invitation" class="invitation" aria-labelledby="invitation-title">
     <div class="invitation-pin">
       <div class="invitation-content">
@@ -2843,9 +3523,12 @@ button {
               <span class="reveal-word">invite</span>
               <span class="reveal-word">you</span>
               <span class="reveal-word">to</span>
-              <span class="reveal-word gold">The</span>
-              <span class="reveal-word gold">Golden</span>
-              <span class="reveal-word gold">Circle,</span>
+              <span class="reveal-word gold">Annual</span>
+              <span class="reveal-word gold">Dinner</span>
+              <span class="reveal-word gold">&amp;</span>
+              <span class="reveal-word gold">Christmas</span>
+              <span class="reveal-word gold">Party</span>
+              <span class="reveal-word gold">2026,</span>
               <span class="reveal-word">an</span>
               <span class="reveal-word">evening</span>
               <span class="reveal-word">of</span>
@@ -2855,11 +3538,11 @@ button {
               <span class="reveal-word gold">shared</span>
               <span class="reveal-word gold">memories.</span>
               <br>
-              <span class="reveal-word"><strong>June 13 | 8:00 PM</strong></span>
+              <span class="reveal-word"><strong>December 5, 2026 | 6 PM to 10 PM</strong></span>
               <br>
-              <span class="reveal-word"><strong>Venue:</strong> Century Mall</span>
+              <span class="reveal-word"><strong>Venue:</strong> 4th Floor, Century Mall, Makati City</span>
               <br>
-              <span class="reveal-word"><strong>Attire:</strong> Royal Blue, Champagne, or Silver</span>
+              <span class="reveal-word"><strong>Dress code:</strong> Formal or Semi-Formal</span>
               <br>
               <span class="reveal-word">Your</span>
               <span class="reveal-word">presence</span>
@@ -2880,7 +3563,7 @@ button {
     id="eventDetailsSection"
     class="event-details-section"
     src="event-details-section.html"
-    title="Golden Circle event details"
+    title="Annual Dinner and Christmas Party 2026 details"
     loading="eager"
   ></iframe>
 </section>
@@ -3159,7 +3842,6 @@ function revealOrnamentalIntro() {
   doorVideo.playbackRate = 1;
   doorVideo.pause();
 
-  startInvitationCountdown();
   opening.classList.remove("active");
   introScreen.classList.add("active");
   requestAnimationFrame(() => {
@@ -3209,42 +3891,6 @@ doorVideo.addEventListener("ended", () => {
 doorVideo.addEventListener("error", () => {
   handleDoorVideoFailure(doorVideo.error);
 });
-let invitationCountdownTimer = null;
-function startInvitationCountdown() {
-  if (invitationCountdownTimer !== null) return;
-
-  const eventTime = Date.parse("2026-12-05T20:00:00+08:00");
-  const fields = ["days", "hours", "minutes", "seconds"].map(unit =>
-    document.getElementById(`invitation-${unit}`)
-  );
-
-  const update = () => {
-    const remainingSeconds = Math.max(0, Math.ceil((eventTime - Date.now()) / 1000));
-    const values = [
-      Math.floor(remainingSeconds / 86400),
-      Math.floor((remainingSeconds % 86400) / 3600),
-      Math.floor((remainingSeconds % 3600) / 60),
-      remainingSeconds % 60
-    ];
-
-    fields.forEach((field, index) => {
-      field.textContent = String(values[index]).padStart(2, "0");
-    });
-
-    if (remainingSeconds === 0 && invitationCountdownTimer !== null) {
-      clearInterval(invitationCountdownTimer);
-      invitationCountdownTimer = null;
-    }
-    return remainingSeconds > 0;
-  };
-
-  if (update()) invitationCountdownTimer = window.setInterval(update, 1000);
-}
-
-let goldenCircleTimer = null;
-let goldenCircleStarted = false;
-let goldenProgressReady = false;
-let goldenStageTimers = [];
 let transitionSharedStar = null;
 let transitionSourceStar = null;
 let ornamentStarSource = null;
@@ -3263,231 +3909,11 @@ function clearScreenTransitionAnimations() {
   }
 }
 
-function fitGoldenCircleTitle() {
-  const title = document.getElementById("countdown-title");
-  if (!title) return;
-  title.style.fontSize = "";
-  const range = document.createRange();
-  range.selectNodeContents(title);
-  const availableWidth = title.clientWidth;
-  const textWidth = range.getBoundingClientRect().width;
-  if (textWidth > availableWidth) {
-    const fontSize = parseFloat(getComputedStyle(title).fontSize);
-    title.style.fontSize = `${fontSize * availableWidth / textWidth * .98}px`;
-  }
-}
-
-window.addEventListener("resize", fitGoldenCircleTitle, { passive: true });
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(fitGoldenCircleTitle);
-}
-
-function resetGoldenCircle() {
-  goldenProgressReady = false;
-  goldenStageTimers.forEach(timer => clearTimeout(timer));
-  goldenStageTimers = [];
-  if (goldenCircleTimer !== null) {
-    clearTimeout(goldenCircleTimer);
-    goldenCircleTimer = null;
-  }
-  goldenCircleStarted = false;
-
-  const arc = document.getElementById("progress-arc");
-  const molecule = document.getElementById("molecule-marker");
-  const orbit = document.getElementById("orbital-clock");
-  if (arc) {
-    const circumference = 2 * Math.PI * 222;
-    arc.style.strokeDasharray = `${circumference} ${circumference}`;
-    arc.style.strokeDashoffset = String(circumference);
-  }
-  if (molecule) {
-    molecule.removeAttribute("transform");
-    molecule.style.opacity = "0";
-  }
-  if (orbit) orbit.classList.remove("arrived");
-  detailsScreen.classList.remove(
-    "ring-ready",
-    "countdown-ready",
-    "progress-ready",
-    "text-ready",
-    "assets-ready",
-    "fully-loaded"
-  );
-}
-
-function startGoldenCircleCountdown() {
-  if (goldenCircleStarted) return;
-  goldenCircleStarted = true;
-
-  const start = Date.parse("2026-11-20T00:00:00+08:00");
-  const eventTime = Date.parse("2026-12-05T20:00:00+08:00");
-  const radius = 222;
-  const circumference = 2 * Math.PI * radius;
-  const arc = document.getElementById("progress-arc");
-  const molecule = document.getElementById("molecule-marker");
-  const orbit = document.getElementById("orbital-clock");
-  const fields = ["days", "hours", "minutes", "seconds"].map(id => document.getElementById(id));
-  let displayedProgress = null;
-  let journeyAnimationFrame = null;
-  let lastSecond = null;
-  let hasArrived = false;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  arc.style.strokeDasharray = `${circumference} ${circumference}`;
-  arc.style.transform = "rotate(-90deg)";
-  arc.style.transformOrigin = "250px 250px";
-  displayedProgress = 0;
-  arc.style.strokeDashoffset = String(circumference);
-  molecule.setAttribute("transform", "translate(250 28)");
-  positionLabel("molecule-label", 250, 28);
-
-  function positionLabel(id, x, y) {
-    const label = document.getElementById(id);
-    label.style.left = `${x / 500 * 100}%`;
-    label.style.top = `${y / 500 * 100}%`;
-  }
-
-  function draw(progress) {
-    arc.style.strokeDashoffset = String(circumference * (1 - progress));
-    const angle = -Math.PI / 2 + progress * Math.PI * 2;
-    const x = 250 + radius * Math.cos(angle);
-    const y = 250 + radius * Math.sin(angle);
-    molecule.setAttribute("transform", `translate(${x} ${y})`);
-    positionLabel("molecule-label", x, y);
-    displayedProgress = progress;
-  }
-
-  function update() {
-    const now = Date.now();
-    const second = Math.floor(now / 1000);
-    const progress = Math.max(displayedProgress ?? 0, Math.min(1, Math.max(0, (now - start) / (eventTime - start))));
-    const remainingSeconds = Math.max(0, Math.ceil((eventTime - now) / 1000));
-    const values = [
-      Math.floor(remainingSeconds / 86400),
-      Math.floor((remainingSeconds % 86400) / 3600),
-      Math.floor((remainingSeconds % 3600) / 60),
-      remainingSeconds % 60
-    ];
-
-    fields.forEach((field, index) => {
-      field.textContent = String(values[index]).padStart(2, "0");
-    });
-
-    if (!goldenProgressReady) {
-      draw(0);
-      molecule.style.opacity = "0";
-      goldenCircleTimer = setTimeout(update, Math.max(1, 1000 - Date.now() % 1000));
-      return;
-    }
-
-    if (journeyAnimationFrame) cancelAnimationFrame(journeyAnimationFrame);
-    if (lastSecond === null && progress > 0 && !reducedMotion.matches) {
-      const journeyStartedAt = performance.now();
-      const journeyDuration = 1100;
-      displayedProgress = 0;
-
-      const animateInitialJourney = currentTime => {
-        const elapsed = Math.min(1, (currentTime - journeyStartedAt) / journeyDuration);
-        const easedProgress = progress * (1 - Math.pow(1 - elapsed, 2));
-        draw(easedProgress);
-        molecule.style.opacity = "1";
-        if (elapsed < 1) {
-          journeyAnimationFrame = requestAnimationFrame(animateInitialJourney);
-        } else {
-          journeyAnimationFrame = null;
-          draw(progress);
-        }
-      };
-      molecule.style.opacity = "1";
-      journeyAnimationFrame = requestAnimationFrame(animateInitialJourney);
-    } else if (lastSecond !== null && progress > (displayedProgress ?? 0) && !reducedMotion.matches) {
-      const from = displayedProgress;
-      const journeyStartedAt = performance.now();
-      const journeyDuration = 200;
-
-      const animateJourney = currentTime => {
-        const elapsed = Math.min(1, (currentTime - journeyStartedAt) / journeyDuration);
-        draw(from + (progress - from) * (1 - Math.pow(1 - elapsed, 2)));
-        if (elapsed < 1) {
-          journeyAnimationFrame = requestAnimationFrame(animateJourney);
-        } else {
-          journeyAnimationFrame = null;
-        }
-      };
-      journeyAnimationFrame = requestAnimationFrame(animateJourney);
-    } else {
-      draw(progress);
-    }
-
-    if (lastSecond !== null && second !== lastSecond) {
-      molecule.classList.remove("tick-blink");
-      void molecule.getBoundingClientRect();
-      molecule.classList.add("tick-blink");
-    }
-    lastSecond = second;
-
-    if (remainingSeconds === 0) {
-      hasArrived = true;
-      orbit.classList.add("arrived");
-      draw(1);
-      document.getElementById("countdown-announcement").textContent = "The moment is here.";
-      return;
-    }
-    goldenCircleTimer = setTimeout(update, Math.max(1, 1000 - Date.now() % 1000));
-  }
-
-  positionLabel("star-label", 250, 28);
-
-  [["star-marker", "star-label"], ["molecule-marker", "molecule-label"]].forEach(([markerId, labelId]) => {
-    const marker = document.getElementById(markerId);
-    const label = document.getElementById(labelId);
-    marker.addEventListener("mouseenter", () => label.classList.add("visible"));
-    marker.addEventListener("mouseleave", () => label.classList.remove("visible"));
-    marker.addEventListener("focus", () => label.classList.add("visible"));
-    marker.addEventListener("blur", () => label.classList.remove("visible"));
-    marker.addEventListener("click", () => {
-      const wasVisible = label.classList.contains("visible");
-      document.querySelectorAll(".marker-label").forEach(item => item.classList.remove("visible"));
-      if (!wasVisible) label.classList.add("visible");
-    });
-  });
-
-  window.beginGoldenProgress = () => {
-    if (goldenProgressReady) return;
-    goldenProgressReady = true;
-    molecule.style.opacity = "1";
-
-    const now = Date.now();
-    const targetProgress = Math.max(0, Math.min(1, (now - start) / (eventTime - start)));
-    const journeyStartedAt = performance.now();
-    const journeyDuration = reducedMotion.matches ? 100 : 1100;
-
-    const animateInitialProgress = currentTime => {
-      const elapsed = Math.min(1, (currentTime - journeyStartedAt) / journeyDuration);
-      const easedProgress = targetProgress * (1 - Math.pow(1 - elapsed, 2));
-      draw(easedProgress);
-      if (elapsed < 1) {
-        journeyAnimationFrame = requestAnimationFrame(animateInitialProgress);
-      } else {
-        journeyAnimationFrame = null;
-        draw(targetProgress);
-      }
-    };
-
-    draw(0);
-    journeyAnimationFrame = requestAnimationFrame(animateInitialProgress);
-  };
-
-  window.setTimeout(update, reducedMotion.matches ? 100 : 160);
-}
-
 function reverseGoldenCircleTransition() {
   if (reversingTransition || !detailsScreen.classList.contains("active")) return;
   reversingTransition = true;
 
   detailsScreen.classList.remove("reveal");
-  resetGoldenCircle();
-
   const sharedStar = transitionSharedStar || document.querySelector(".shared-orbit-star");
   const currentRect = sharedStar ? sharedStar.getBoundingClientRect() : null;
   const currentX = currentRect ? currentRect.left + currentRect.width / 2 : ornamentStarSource?.x || 0;
@@ -3579,7 +4005,6 @@ function reverseGoldenCircleTransition() {
       detailsScreen.style.transform = "translateY(100%)";
       clearScreenTransitionAnimations();
       detailsScreen.className = "screen";
-      resetGoldenCircle();
       introScreen.classList.add("animate");
       reversingTransition = false;
       transitionSharedStar = null;
@@ -3667,8 +4092,6 @@ introNext.addEventListener("click", () => {
   introNext.classList.add("activated");
   introScreen.classList.remove("animate");
   detailsScreen.className = "screen";
-  resetGoldenCircle();
-
   const sharedStar = introNext.querySelector(".intro-next-star");
   const sourceRect = sharedStar.getBoundingClientRect();
   const sourceX = sourceRect.left + sourceRect.width / 2;
@@ -3806,25 +4229,12 @@ introNext.addEventListener("click", () => {
     Promise.resolve(wiggle.finished).then(() => {
       introScreen.classList.remove("active");
       detailsScreen.scrollTop = 0;
-      document.querySelector(".details-scroll").scrollTop = 0;
       detailsScreen.classList.add("reveal");
       detailsScreen.classList.add("ring-ready");
       introScreen.style.transform = "translateY(-100%)";
       detailsScreen.style.transform = "translateY(0)";
       clearScreenTransitionAnimations();
-      fitGoldenCircleTitle();
-
-      goldenStageTimers.push(window.setTimeout(() => {
-        detailsScreen.classList.add("countdown-ready");
-        detailsScreen.classList.add("progress-ready", "text-ready", "assets-ready");
-        startGoldenCircleCountdown();
-        if (typeof window.beginGoldenProgress === "function") {
-          window.beginGoldenProgress();
-        }
-        goldenStageTimers.push(window.setTimeout(() => {
-          detailsScreen.classList.add("fully-loaded");
-        }, reducedMotion ? 100 : 1200));
-      }, 2550));
+      detailsScreen.classList.add("fully-loaded");
     }).catch(() => {});
   }).catch(() => {});
 });
@@ -4100,6 +4510,268 @@ introNext.addEventListener("pointerenter", () => {
   screen.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", requestUpdate);
   updateInvitation();
+})();
+</script>
+<script>
+(() => {
+  const serviceId = "service_voys3vi";
+  const templateId = "template_ya8cw0v";
+  const publicKey = "HQm01LIqw6vAj8NhT";
+  const subject = "JP Group Christmas Party 2026 — RSVP Response";
+  const eventName = "Annual Dinner & Christmas Party 2026";
+  const confirmationMessages = {
+    attend: "Confirmed. See you there!",
+    decline: "Thank you for letting us know."
+  };
+  const themeScene = document.getElementById("themeScene");
+  const highlightsScene = document.getElementById("highlightsScene");
+  const introScreen = document.getElementById("introScreen");
+  const attendButton = document.getElementById("attendButton");
+  const declineButton = document.getElementById("declineButton");
+  const statusElement = document.getElementById("rsvpStatus");
+  const nameDialog = document.getElementById("guestNameDialog");
+  const nameForm = document.getElementById("guestNameForm");
+  const nameInput = document.getElementById("guestNameInput");
+  const cancelNameButton = document.getElementById("cancelGuestName");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (!themeScene || !highlightsScene || !attendButton || !declineButton) return;
+
+  let sceneRotationStarted = false;
+  let emailJsLoadPromise = null;
+  let emailJsInitialized = false;
+  let submissionInProgress = false;
+  let pendingAttendance = null;
+  let guestName = "";
+  let invitationId = "";
+  let storedResponse = null;
+
+  function readInvitationIdentity() {
+    const nameElement = document.getElementById("guest-name");
+    const query = new URLSearchParams(window.location.search);
+    guestName = (
+      query.get("guestName") ||
+      query.get("name") ||
+      nameElement?.dataset.guestName ||
+      nameElement?.textContent ||
+      ""
+    ).trim();
+    invitationId = (
+      query.get("invitationId") ||
+      query.get("invitation_id") ||
+      query.get("id") ||
+      nameElement?.dataset.invitationId ||
+      document.getElementById("personalized-invitation")?.dataset.invitationId ||
+      ""
+    ).trim();
+  }
+
+  function storageKey() {
+    return invitationId ? `jp-group-rsvp-2026:${invitationId}` : "";
+  }
+
+  function setStatus(message, state) {
+    statusElement.replaceChildren();
+    statusElement.dataset.state = state || "";
+    statusElement.textContent = message;
+  }
+
+  function updateButtons(disabled) {
+    [attendButton, declineButton].forEach(button => {
+      button.disabled = Boolean(disabled);
+    });
+  }
+
+  function restoreSavedResponse() {
+    const key = storageKey();
+    if (!key) return;
+    try {
+      storedResponse = JSON.parse(localStorage.getItem(key) || "null");
+    } catch (error) {
+      console.warn("Could not read the saved RSVP response.", error);
+      return;
+    }
+    if (
+      (storedResponse?.status === "attend" || storedResponse?.status === "decline") &&
+      typeof storedResponse.submittedAt === "string" &&
+      Number.isFinite(Date.parse(storedResponse.submittedAt))
+    ) {
+      updateButtons(true);
+      setStatus(confirmationMessages[storedResponse.status], "success");
+    } else {
+      storedResponse = null;
+    }
+  }
+
+  function wait(milliseconds) {
+    return new Promise(resolve => window.setTimeout(resolve, milliseconds));
+  }
+
+  function showScene(scene) {
+    scene.style.visibility = "visible";
+    scene.classList.add("is-entering");
+    scene.inert = false;
+    scene.setAttribute("aria-hidden", "false");
+    void scene.offsetWidth;
+    window.requestAnimationFrame(() => {
+      scene.classList.add("is-visible");
+      scene.classList.remove("is-entering");
+    });
+  }
+
+  async function rotateScenes() {
+    while (introScreen.classList.contains("active")) {
+      await wait(5000);
+      if (!introScreen.classList.contains("active")) return;
+      const current = themeScene.classList.contains("is-visible") ? themeScene : highlightsScene;
+      const next = current === themeScene ? highlightsScene : themeScene;
+      current.classList.remove("is-visible");
+      current.setAttribute("aria-hidden", "true");
+      current.inert = true;
+      await wait(reducedMotion.matches ? 0 : 300);
+      if (!introScreen.classList.contains("active")) return;
+      current.style.visibility = "hidden";
+      showScene(next);
+      await wait(reducedMotion.matches ? 0 : 300);
+    }
+  }
+
+  function startSceneRotation() {
+    if (sceneRotationStarted) return;
+    sceneRotationStarted = true;
+    rotateScenes();
+  }
+
+  const introObserver = new MutationObserver(() => {
+    if (introScreen.classList.contains("active")) startSceneRotation();
+  });
+  introObserver.observe(introScreen, { attributes: true, attributeFilter: ["class"] });
+  if (introScreen.classList.contains("active")) startSceneRotation();
+
+  function ensureEmailJs() {
+    if (window.emailjs?.send) return Promise.resolve(window.emailjs);
+    if (emailJsLoadPromise) return emailJsLoadPromise;
+
+    emailJsLoadPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+      script.async = true;
+      script.referrerPolicy = "no-referrer";
+      script.onload = () => {
+        if (window.emailjs?.send) resolve(window.emailjs);
+        else reject(new Error("The EmailJS library did not initialize."));
+      };
+      script.onerror = () => reject(new Error("The EmailJS library could not be loaded."));
+      document.head.appendChild(script);
+    }).catch(error => {
+      emailJsLoadPromise = null;
+      throw error;
+    });
+
+    return emailJsLoadPromise;
+  }
+
+  function philippineSubmissionTime(date) {
+    return `${new Intl.DateTimeFormat("en-PH", {
+      dateStyle: "long",
+      timeStyle: "long",
+      timeZone: "Asia/Manila"
+    }).format(date)} (Philippine Time)`;
+  }
+
+  async function submitAttendance(attendance) {
+    if (submissionInProgress || storedResponse) return;
+    submissionInProgress = true;
+    pendingAttendance = attendance;
+    updateButtons(true);
+    setStatus("Sending your RSVP…", "loading");
+
+    const submittedAt = new Date();
+    const submittedAtText = philippineSubmissionTime(submittedAt);
+    const message = [
+      `Guest Name: ${guestName}`,
+      `Invitation ID: ${invitationId || "Not available"}`,
+      `Attendance Status: ${attendance === "attend" ? "Will Attend" : "Will Not Attend"}`,
+      `Submission Date and Time (Philippine Time): ${submittedAtText}`,
+      `Event Name: ${eventName}`
+    ].join("\n");
+
+    try {
+      const emailjs = await ensureEmailJs();
+      if (!emailJsInitialized) {
+        emailjs.init({ publicKey });
+        emailJsInitialized = true;
+      }
+      await emailjs.send(serviceId, templateId, {
+        to_email: "hello.niniverse@gmail.com",
+        subject,
+        message,
+        guest_name: guestName,
+        invitation_id: invitationId || "Not available",
+        attendance_status: attendance === "attend" ? "Will Attend" : "Will Not Attend",
+        submission_datetime: submittedAtText,
+        event_name: eventName
+      });
+
+      storedResponse = { status: attendance, submittedAt: submittedAt.toISOString() };
+      const key = storageKey();
+      if (key) {
+        try {
+          localStorage.setItem(key, JSON.stringify(storedResponse));
+        } catch (error) {
+          console.warn("The RSVP was sent, but could not be saved on this device.", error);
+        }
+      }
+      updateButtons(true);
+      setStatus(confirmationMessages[attendance], "success");
+    } catch (error) {
+      console.error("RSVP email submission failed.", error);
+      updateButtons(false);
+      setStatus("We couldn't send your RSVP. Please try again.", "error");
+    } finally {
+      submissionInProgress = false;
+      pendingAttendance = null;
+    }
+  }
+
+  function chooseAttendance(attendance) {
+    if (submissionInProgress || storedResponse) return;
+    readInvitationIdentity();
+    pendingAttendance = attendance;
+    if (guestName) {
+      submitAttendance(attendance);
+      return;
+    }
+    nameInput.value = "";
+    if (typeof nameDialog.showModal === "function") {
+      nameDialog.showModal();
+      nameInput.focus();
+    } else {
+      setStatus("Please enter your full name to submit your RSVP.", "error");
+      nameInput.focus();
+    }
+  }
+
+  attendButton.addEventListener("click", () => chooseAttendance("attend"));
+  declineButton.addEventListener("click", () => chooseAttendance("decline"));
+  cancelNameButton.addEventListener("click", () => {
+    pendingAttendance = null;
+    nameDialog.close();
+  });
+  nameForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const enteredName = nameInput.value.trim();
+    if (!enteredName || !pendingAttendance) return;
+    guestName = enteredName;
+    nameDialog.close();
+    submitAttendance(pendingAttendance);
+  });
+  nameDialog.addEventListener("cancel", () => {
+    pendingAttendance = null;
+  });
+
+  readInvitationIdentity();
+  restoreSavedResponse();
 })();
 </script>
 </body>
