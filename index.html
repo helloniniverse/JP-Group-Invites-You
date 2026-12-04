@@ -2811,7 +2811,7 @@ button {
   border: 1px solid #d5ab61;
   border-radius: 16px;
   color: #493022;
-  background: #fffdf9;
+  background: #fff;
   box-shadow: 0 12px 40px rgba(49, 33, 17, .2);
 }
 
@@ -2820,14 +2820,19 @@ button {
 }
 
 .guest-name-dialog h2 {
-  margin-bottom: 16px;
+  margin-bottom: 6px;
   font: 500 24px/1.1 'Cormorant Garamond', serif;
+}
+
+.guest-name-dialog p {
+  margin-bottom: 16px;
+  font: 400 14px/1.4 'Cormorant Garamond', serif;
 }
 
 .guest-name-dialog label {
   display: block;
   margin-bottom: 6px;
-  font-size: 12px;
+  font: 400 13px 'Cormorant Garamond', serif;
 }
 
 .guest-name-dialog input {
@@ -2861,6 +2866,21 @@ button {
 .guest-name-actions button[type="submit"] {
   color: #fff;
   background: #103CA5;
+}
+
+.guest-name-actions button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.guest-name-error {
+  margin-top: 10px;
+  color: #9c2c20;
+  font: 400 13px/1.35 'Cormorant Garamond', serif;
+}
+
+.guest-name-error:empty {
+  display: none;
 }
 
 @media (max-width: 340px) {
@@ -3485,12 +3505,14 @@ button {
 
 <dialog class="guest-name-dialog" id="guestNameDialog" aria-labelledby="guestNameTitle">
   <form id="guestNameForm" method="dialog">
-    <h2 id="guestNameTitle">Your name, please</h2>
-    <label for="guestNameInput">Full name</label>
-    <input id="guestNameInput" name="guestName" type="text" autocomplete="name" required>
+    <h2 id="guestNameTitle">Confirm Your RSVP</h2>
+    <p>Kindly enter your full name.</p>
+    <label for="guestNameInput">Full Name</label>
+    <input id="guestNameInput" name="guestName" type="text" autocomplete="off" required>
+    <p class="guest-name-error" id="guestNameError" role="alert" aria-live="polite"></p>
     <div class="guest-name-actions">
       <button type="button" id="cancelGuestName">Cancel</button>
-      <button type="submit">Continue</button>
+      <button type="submit" id="submitGuestName">Submit</button>
     </div>
   </form>
 </dialog>
@@ -4545,7 +4567,9 @@ introNext.addEventListener("pointerenter", () => {
   const nameDialog = document.getElementById("guestNameDialog");
   const nameForm = document.getElementById("guestNameForm");
   const nameInput = document.getElementById("guestNameInput");
+  const nameError = document.getElementById("guestNameError");
   const cancelNameButton = document.getElementById("cancelGuestName");
+  const submitNameButton = document.getElementById("submitGuestName");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if (!themeScene || !highlightsScene || !attendButton || !declineButton) return;
@@ -4557,20 +4581,12 @@ introNext.addEventListener("pointerenter", () => {
   let emailJsInitialized = false;
   let submissionInProgress = false;
   let pendingAttendance = null;
-  let guestName = "";
   let invitationId = "";
   let storedResponse = null;
 
   function readInvitationIdentity() {
     const nameElement = document.getElementById("guest-name");
     const query = new URLSearchParams(window.location.search);
-    guestName = (
-      query.get("guestName") ||
-      query.get("name") ||
-      nameElement?.dataset.guestName ||
-      nameElement?.textContent ||
-      ""
-    ).trim();
     invitationId = (
       query.get("invitationId") ||
       query.get("invitation_id") ||
@@ -4579,10 +4595,6 @@ introNext.addEventListener("pointerenter", () => {
       document.getElementById("personalized-invitation")?.dataset.invitationId ||
       ""
     ).trim();
-  }
-
-  function storageKey() {
-    return invitationId ? `jp-group-rsvp-2026:${invitationId}` : "";
   }
 
   function setStatus(message, state) {
@@ -4595,27 +4607,6 @@ introNext.addEventListener("pointerenter", () => {
     [attendButton, declineButton].forEach(button => {
       button.disabled = Boolean(disabled);
     });
-  }
-
-  function restoreSavedResponse() {
-    const key = storageKey();
-    if (!key) return;
-    try {
-      storedResponse = JSON.parse(localStorage.getItem(key) || "null");
-    } catch (error) {
-      console.warn("Could not read the saved RSVP response.", error);
-      return;
-    }
-    if (
-      (storedResponse?.status === "attend" || storedResponse?.status === "decline") &&
-      typeof storedResponse.submittedAt === "string" &&
-      Number.isFinite(Date.parse(storedResponse.submittedAt))
-    ) {
-      updateButtons(true);
-      setStatus(confirmationMessages[storedResponse.status], "success");
-    } else {
-      storedResponse = null;
-    }
   }
 
   function wait(milliseconds) {
@@ -4797,24 +4788,46 @@ introNext.addEventListener("pointerenter", () => {
     }).format(date)} (Philippine Time)`;
   }
 
-  async function submitAttendance(attendance) {
+  function getRsvpReference() {
+    if (invitationId) return invitationId;
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+      return `RSVP-${crypto.randomUUID()}`;
+    }
+    return `RSVP-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  }
+
+  async function submitAttendance(attendance, enteredName) {
     if (submissionInProgress || storedResponse) return;
+    const guestName = enteredName.trim();
+    const rsvpStatus = attendance === "attend" ? "Will Attend" : "Will Not Attend";
+    const rsvpReference = getRsvpReference();
+    if (!guestName || !rsvpReference || !rsvpStatus) {
+      nameError.textContent = "Please enter your full name before submitting.";
+      return;
+    }
+
     submissionInProgress = true;
-    pendingAttendance = attendance;
-    updateButtons(true);
-    setStatus("Sending your RSVP…", "loading");
+    submitNameButton.disabled = true;
+    cancelNameButton.disabled = true;
+    nameError.textContent = "";
 
     const submittedAt = new Date();
-    const submittedAtText = philippineSubmissionTime(submittedAt);
-    const message = [
-      `Guest Name: ${guestName}`,
-      `Invitation ID: ${invitationId || "Not available"}`,
-      `Attendance Status: ${attendance === "attend" ? "Will Attend" : "Will Not Attend"}`,
-      `Submission Date and Time (Philippine Time): ${submittedAtText}`,
-      `Event Name: ${eventName}`
-    ].join("\n");
+    setStatus("Sending your RSVP…", "loading");
 
     try {
+      const submittedAtText = philippineSubmissionTime(submittedAt);
+      if (![guestName, rsvpReference, rsvpStatus, submittedAtText]
+        .every(value => typeof value === "string" && value.trim())) {
+        throw new Error("The RSVP parameters are incomplete.");
+      }
+      const message = [
+        `Guest Name: ${guestName}`,
+        `Invitation ID: ${rsvpReference}`,
+        `Attendance Status: ${rsvpStatus}`,
+        `Submission Date and Time (Philippine Time): ${submittedAtText}`,
+        `Event Name: ${eventName}`
+      ].join("\n");
+
       const emailjs = await ensureEmailJs();
       if (!emailJsInitialized) {
         emailjs.init({ publicKey });
@@ -4825,30 +4838,26 @@ introNext.addEventListener("pointerenter", () => {
         subject,
         message,
         guest_name: guestName,
-        invitation_id: invitationId || "Not available",
-        attendance_status: attendance === "attend" ? "Will Attend" : "Will Not Attend",
-        submission_datetime: submittedAtText,
+        invitation_id: rsvpReference,
+        rsvp_status: rsvpStatus,
+        submitted_at: submittedAtText,
         event_name: eventName
       });
 
       storedResponse = { status: attendance, submittedAt: submittedAt.toISOString() };
-      const key = storageKey();
-      if (key) {
-        try {
-          localStorage.setItem(key, JSON.stringify(storedResponse));
-        } catch (error) {
-          console.warn("The RSVP was sent, but could not be saved on this device.", error);
-        }
-      }
+      pendingAttendance = null;
+      nameInput.value = "";
+      nameDialog.close();
       updateButtons(true);
       setStatus(confirmationMessages[attendance], "success");
     } catch (error) {
       console.error("RSVP email submission failed.", error);
-      updateButtons(false);
+      nameError.textContent = "We couldn't send your RSVP. Please try again.";
       setStatus("We couldn't send your RSVP. Please try again.", "error");
     } finally {
       submissionInProgress = false;
-      pendingAttendance = null;
+      submitNameButton.disabled = false;
+      cancelNameButton.disabled = false;
     }
   }
 
@@ -4856,11 +4865,8 @@ introNext.addEventListener("pointerenter", () => {
     if (submissionInProgress || storedResponse) return;
     readInvitationIdentity();
     pendingAttendance = attendance;
-    if (guestName) {
-      submitAttendance(attendance);
-      return;
-    }
     nameInput.value = "";
+    nameError.textContent = "";
     if (typeof nameDialog.showModal === "function") {
       nameDialog.showModal();
       nameInput.focus();
@@ -4879,17 +4885,25 @@ introNext.addEventListener("pointerenter", () => {
   nameForm.addEventListener("submit", event => {
     event.preventDefault();
     const enteredName = nameInput.value.trim();
-    if (!enteredName || !pendingAttendance) return;
-    guestName = enteredName;
-    nameDialog.close();
-    submitAttendance(pendingAttendance);
+    if (!enteredName) {
+      nameError.textContent = "Please enter your full name.";
+      return;
+    }
+    if (!pendingAttendance) return;
+    submitAttendance(pendingAttendance, enteredName);
   });
-  nameDialog.addEventListener("cancel", () => {
+  nameInput.addEventListener("input", () => {
+    nameError.textContent = "";
+  });
+  nameDialog.addEventListener("cancel", event => {
+    if (submissionInProgress) {
+      event.preventDefault();
+      return;
+    }
     pendingAttendance = null;
   });
 
   readInvitationIdentity();
-  restoreSavedResponse();
 })();
 </script>
 </body>
